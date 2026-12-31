@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "last_reviewed": "2026-12-31",
+  "note": "One entry per rule used by scripts/site_check.py. 'severity' is the most serious status the script reports for the rule; it may report a milder one, for example when the evidence is ambiguous, or when https works and only the redirect from http is missing. 'effective' is null when no date is claimed. Every legal_basis URL points to an official source (statute portal, official gazette, Official Journal or court database). Links and dates were checked on the last_reviewed date; the law may have changed since. This file is technical metadata, not legal advice.",
+  "sources": {
+    "ddg5": {"text": "§ 5 DDG", "url": "https://www.gesetze-im-internet.de/ddg/__5.html"},
+    "tdddg25": {"text": "§ 25 TDDDG", "url": "https://www.gesetze-im-internet.de/ttdsg/__25.html"},
+    "tdddg19": {"text": "§ 19 Abs. 4 TDDDG", "url": "https://www.gesetze-im-internet.de/ttdsg/__19.html"},
+    "gmbhg5a": {"text": "§ 5a Abs. 1 GmbHG", "url": "https://www.gesetze-im-internet.de/gmbhg/__5a.html"},
+    "gdpr6": {"text": "Art. 6 Abs. 1 DSGVO", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
+    "gdpr7": {"text": "Art. 7 DSGVO", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
+    "gdpr1213": {"text": "Art. 12 Abs. 1, Art. 13 DSGVO", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
+    "gdpr32": {"text": "Art. 32 Abs. 1 lit. a DSGVO", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
+    "lgm_fonts": {"text": "LG München I, 20.01.2022, 3 O 17493/20", "url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-GRURRS-B-2022-N-612"},
+    "ddg_bgbl": {"text": "BGBl. 2024 I Nr. 149 (TMG repealed, DDG in force)", "url": "https://www.recht.bund.de/bgbl/1/2024/149/VO.html"},
+    "odr_repeal": {"text": "Regulation (EU) 2024/3228, Art. 1 and 2", "url": "https://eur-lex.europa.eu/eli/reg/2024/3228/oj"},
+    "bgb312d": {"text": "§ 312d Abs. 1 BGB", "url": "https://www.gesetze-im-internet.de/bgb/__312d.html"},
+    "bgb312j": {"text": "§ 312j BGB", "url": "https://www.gesetze-im-internet.de/bgb/__312j.html"},
+    "bgb312k": {"text": "§ 312k BGB", "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"},
+    "bgb356a": {"text": "§ 356a BGB", "url": "https://www.gesetze-im-internet.de/bgb/__356a.html"},
+    "bgb356a_date": {"text": "BGBl. 2026 I Nr. 28, Art. 10 (in force 19.06.2026)", "url": "https://www.recht.bund.de/bgbl/1/2026/28/VO.html"},
+    "egbgb246a": {"text": "Art. 246a § 1 EGBGB", "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html"},
+    "pangv": {"text": "§§ 3, 4, 6, 11 PAngV", "url": "https://www.gesetze-im-internet.de/pangv_2022/"},
+    "pangv6": {"text": "§ 6 PAngV", "url": "https://www.gesetze-im-internet.de/pangv_2022/"},
+    "vsbg36": {"text": "§ 36 VSBG", "url": "https://www.gesetze-im-internet.de/vsbg/__36.html"},
+    "bfsg1": {"text": "§ 1 Abs. 3 BFSG", "url": "https://www.gesetze-im-internet.de/bfsg/__1.html"},
+    "bfsg2": {"text": "§ 2 Nr. 17 and Nr. 26 BFSG", "url": "https://www.gesetze-im-internet.de/bfsg/__2.html"},
+    "bfsg3": {"text": "§ 3 Abs. 1 and 3 BFSG", "url": "https://www.gesetze-im-internet.de/bfsg/__3.html"},
+    "bfsg14": {"text": "§ 14 Abs. 1 BFSG", "url": "https://www.gesetze-im-internet.de/bfsg/__14.html"},
+    "bfsg_a3": {"text": "Anlage 3 BFSG", "url": "https://www.gesetze-im-internet.de/bfsg/anlage_3.html"}
+  },
+  "rules": [
+    {
+      "id": "impressum.link", "area": "legal", "title": "Impressum link on every page",
+      "severity": "FAIL", "check": "automatic", "effective": "2024-05-14", "basis": ["ddg5"],
+      "meaning": "Provider information has to be easy to recognise, directly reachable and permanently available. Courts have accepted a path of two clicks and the label \"Kontakt\" as well; this tool only looks for \"Impressum\", \"Imprint\" or \"Anbieterkennzeichnung\", so check by hand before treating this as a breach.",
+      "fix": "Put a visible link labelled \"Impressum\" in the footer of every page and make sure it opens a real page."
+    },
+    {
+      "id": "impressum.readable", "area": "legal", "title": "Impressum is readable text",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"],
+      "meaning": "Text inside an image cannot be read by screen readers, copied, searched or checked by this tool.",
+      "fix": "Write the Impressum as normal page text."
+    },
+    {
+      "id": "impressum.placeholder", "area": "legal", "title": "No placeholder data in the Impressum",
+      "severity": "FAIL", "check": "automatic", "effective": "2024-05-14", "basis": ["ddg5"],
+      "meaning": "Sample text was left where the owner's real details belong.",
+      "fix": "Ask the owner for the real details and replace the sample text. Do not guess them."
+    },
+    {
+      "id": "impressum.name", "area": "legal", "title": "Name of the provider",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"], "pinpoint": "§ 5 Abs. 1 Nr. 1 DDG",
+      "meaning": "The provider's name has to be stated.",
+      "fix": "Heuristic: verify by reading. State the owner's full name or the full company name with its legal form."
+    },
+    {
+      "id": "impressum.address", "area": "legal", "title": "Postal address",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"], "pinpoint": "§ 5 Abs. 1 Nr. 1 DDG",
+      "meaning": "The address where the provider is established has to be stated.",
+      "fix": "Heuristic: verify by reading. State street, house number, postcode and town."
+    },
+    {
+      "id": "impressum.email", "area": "legal", "title": "E-mail address",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"], "pinpoint": "§ 5 Abs. 1 Nr. 2 DDG",
+      "meaning": "The law names the e-mail address explicitly; a contact form alone does not show one.",
+      "fix": "Heuristic: verify by reading. Add the business e-mail address as text."
+    },
+    {
+      "id": "impressum.second_contact", "area": "legal", "title": "Second fast contact channel",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"], "pinpoint": "§ 5 Abs. 1 Nr. 2 DDG",
+      "meaning": "Besides the e-mail address, the details have to allow direct communication; a phone number is the usual way.",
+      "fix": "Heuristic: verify by reading. Add a phone number, or have the owner confirm which other direct channel is offered."
+    },
+    {
+      "id": "impressum.vat_id", "area": "legal", "title": "USt-IdNr. or W-IdNr.",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"], "pinpoint": "§ 5 Abs. 1 Nr. 6 DDG",
+      "meaning": "A VAT ID or economic ID has to be stated only if the business has one.",
+      "fix": "Ask the owner. If there is a USt-IdNr. or W-IdNr., add it. If there is none, nothing needs to be added."
+    },
+    {
+      "id": "impressum.register", "area": "legal", "title": "Register court and number",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"], "pinpoint": "§ 5 Abs. 1 Nr. 4 DDG",
+      "meaning": "A business entered in a commercial or similar register has to name the register and the number.",
+      "fix": "Heuristic: verify by reading. Ask the owner for the register court and the HRA/HRB/GsR/VR number."
+    },
+    {
+      "id": "impressum.representative", "area": "legal", "title": "Authorised representative",
+      "severity": "WARN", "check": "heuristic", "effective": "2024-05-14", "basis": ["ddg5"], "pinpoint": "§ 5 Abs. 1 Nr. 1 DDG",
+      "meaning": "Legal persons also have to name the person who represents them.",
+      "fix": "Heuristic: verify by reading. Ask the owner who represents the company and add the full name."
+    },
+    {
+      "id": "impressum.ug_suffix", "area": "legal", "title": "UG with the suffix (haftungsbeschränkt)",
+      "severity": "WARN", "check": "heuristic", "effective": null, "basis": ["gmbhg5a"],
+      "meaning": "A UG has to carry \"UG (haftungsbeschränkt)\" or the written-out form in its name.",
+      "fix": "Write the company name exactly as it is registered."
+    },
+    {
+      "id": "impressum.facts", "area": "legal", "title": "Impressum details confirmed by the owner",
+      "severity": "MANUAL", "check": "manual", "effective": "2024-05-14", "basis": ["ddg5"],
+      "meaning": "A script can see that a name or number is there, not that it is true or complete.",
+      "fix": "The owner reads the Impressum line by line. Licensed trades and regulated professions need further details (§ 5 Abs. 1 Nr. 3 and 5 DDG)."
+    },
+    {
+      "id": "text.outdated_law", "area": "legal", "title": "References to replaced laws",
+      "severity": "WARN", "check": "automatic", "effective": "2024-05-14", "basis": ["ddg5", "tdddg25", "ddg_bgbl"],
+      "meaning": "The TMG was repealed and the TTDSG was renamed TDDDG on 2024-05-14, so the text dates from before that.",
+      "fix": "Have the text updated: § 5 TMG is now § 5 DDG, § 25 TTDSG is now § 25 TDDDG. Old text may be outdated elsewhere too."
+    },
+    {
+      "id": "privacy.link", "area": "legal", "title": "Datenschutzerklärung link on every page",
+      "severity": "FAIL", "check": "automatic", "effective": "2018-05-25", "basis": ["gdpr1213"],
+      "meaning": "Visitors have to be able to find the information about how their data is used easily.",
+      "fix": "Put a visible link labelled \"Datenschutz\" or \"Datenschutzerklärung\" in the footer of every page and make sure it opens a real page."
+    },
+    {
+      "id": "privacy.placeholder", "area": "legal", "title": "No placeholder data in the Datenschutzerklärung",
+      "severity": "FAIL", "check": "automatic", "effective": "2018-05-25", "basis": ["gdpr1213"],
+      "meaning": "Sample text was left where real details belong.",
+      "fix": "Replace the sample text with the owner's real details. Do not guess them."
+    },
+    {
+      "id": "privacy.services_named", "area": "legal", "title": "Third-party services named in the Datenschutzerklärung",
+      "severity": "WARN", "check": "heuristic", "effective": "2018-05-25", "basis": ["gdpr1213"], "pinpoint": "Art. 13 Abs. 1 DSGVO",
+      "meaning": "The site uses services that the privacy page does not mention by name. The privacy policy has to cover recipients or categories of recipients.",
+      "fix": "Remove the services that are not needed. Give the list of the remaining ones to whoever writes the privacy policy."
+    },
+    {
+      "id": "privacy.content", "area": "legal", "title": "Content of the Datenschutzerklärung",
+      "severity": "MANUAL", "check": "manual", "effective": "2018-05-25", "basis": ["gdpr1213"],
+      "meaning": "Whether the text is complete and correct (purposes, legal bases, recipients, storage periods, rights) needs a person.",
+      "fix": "Have it written or checked by a lawyer, the chamber (IHK/HWK) or an established legal-text generator, based on the real list of services."
+    },
+    {
+      "id": "thirdparty.google_fonts", "area": "legal", "title": "Google Fonts from Google servers",
+      "severity": "FAIL", "check": "automatic", "effective": "2018-05-25", "basis": ["gdpr6", "lgm_fonts"],
+      "meaning": "Every visitor's browser contacts Google for the fonts, which passes on the visitor's IP address without consent. A regional court (LG München I, first instance) held this unlawful in one case in 2022. The case law is not settled: related questions are pending before the EU Court of Justice (referred by the BGH on 28.08.2025, VI ZR 258/24). Self-hosting avoids the question.",
+      "fix": "Self-host: download the font files as WOFF2, put them on your own server, declare them with @font-face, and delete the fonts.googleapis.com and fonts.gstatic.com references including preconnect hints."
+    },
+    {
+      "id": "thirdparty.trackers", "area": "legal", "title": "Analytics and advertising trackers before consent",
+      "severity": "FAIL", "check": "automatic", "effective": "2024-05-14", "basis": ["tdddg25", "gdpr6"],
+      "meaning": "Storing or reading information on the visitor's device needs consent first unless it is strictly necessary for the service the visitor asked for.",
+      "fix": "Remove the tracker, or load it only after the visitor has agreed in a consent dialog."
+    },
+    {
+      "id": "thirdparty.embeds", "area": "legal", "title": "External embeds before consent",
+      "severity": "WARN", "check": "automatic", "effective": "2024-05-14", "basis": ["tdddg25", "gdpr6"],
+      "meaning": "The embed contacts another company as soon as the page opens and may store or read data on the device.",
+      "fix": "Use click-to-load: show a local preview image with a short notice and create the iframe or script only after the click. Or link to the service instead."
+    },
+    {
+      "id": "thirdparty.cdn", "area": "legal", "title": "Public CDNs and hosted libraries",
+      "severity": "INFO", "check": "automatic", "effective": "2018-05-25", "basis": ["gdpr1213"],
+      "meaning": "The visitor's IP address reaches the CDN operator, who is a recipient; the privacy policy has to cover recipients or categories of recipients.",
+      "fix": "Copy the files to your own server where possible; otherwise have the CDN covered in the privacy policy."
+    },
+    {
+      "id": "thirdparty.unknown", "area": "legal", "title": "Other third-party hosts",
+      "severity": "WARN", "check": "automatic", "effective": "2018-05-25", "basis": ["gdpr1213"],
+      "meaning": "The page loads from hosts this tool does not know.",
+      "fix": "Find out what each host is for. Remove it, self-host the file, or treat it like an embed."
+    },
+    {
+      "id": "cookies.tracking", "area": "legal", "title": "Tracking cookies before consent",
+      "severity": "FAIL", "check": "automatic", "effective": "2024-05-14", "basis": ["tdddg25"],
+      "meaning": "Cookies known from tracking tools were set before the visitor could choose.",
+      "fix": "Stop the service that sets the cookie from loading until the visitor has agreed."
+    },
+    {
+      "id": "cookies.other", "area": "legal", "title": "Other cookies on first load",
+      "severity": "INFO", "check": "automatic", "effective": "2024-05-14", "basis": ["tdddg25"],
+      "meaning": "Cookies need consent unless they are strictly necessary for the service the visitor asked for; the tool cannot tell what these are for.",
+      "fix": "Find out what each cookie does. Drop it, or keep it only if it is strictly necessary."
+    },
+    {
+      "id": "consent.tool", "area": "legal", "title": "Consent tool",
+      "severity": "FAIL", "check": "automatic", "effective": "2024-05-14", "basis": ["tdddg25", "gdpr6"],
+      "meaning": "Services that need consent are present, so the visitor has to be asked before they load.",
+      "fix": "Remove the trackers, or add a consent dialog that really blocks them until the visitor agrees."
+    },
+    {
+      "id": "consent.quality", "area": "legal", "title": "Quality of the consent dialog",
+      "severity": "MANUAL", "check": "manual", "effective": "2018-05-25", "basis": ["gdpr7", "tdddg25"],
+      "meaning": "Whether rejecting is as easy as accepting, nothing is pre-ticked and consent can be withdrawn later has to be looked at.",
+      "fix": "Open the site in a private window. Check for a reject button next to accept on the first layer, reject, and confirm in the network tab that no tracker loads. Check that the choice can be changed later."
+    },
+    {
+      "id": "https.redirect", "area": "legal", "title": "http redirects to https",
+      "severity": "FAIL", "check": "automatic", "effective": null, "basis": ["tdddg19", "gdpr32"],
+      "meaning": "Without the redirect, visitors can use the site over an unencrypted connection. The law asks for state-of-the-art protection as far as technically possible and economically reasonable, and names encryption as one such measure; it does not mention redirects or certificates in so many words.",
+      "fix": "Redirect every http address permanently (301 or 308) to https."
+    },
+    {
+      "id": "https.certificate", "area": "legal", "title": "TLS certificate",
+      "severity": "FAIL", "check": "automatic", "effective": null, "basis": ["tdddg19", "gdpr32"],
+      "meaning": "Browsers show a security warning when the certificate is invalid or expired. The law asks for state-of-the-art protection as far as technically possible and economically reasonable, and names encryption as one such measure; it does not mention redirects or certificates in so many words.",
+      "fix": "Install a valid certificate for this exact host name and check that it renews automatically."
+    },
+    {
+      "id": "https.mixed_content", "area": "legal", "title": "No resources over http",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": ["tdddg19", "gdpr32"],
+      "meaning": "Files requested over http travel unencrypted, and browsers block or upgrade them on an https page. The law asks for state-of-the-art protection as far as technically possible and economically reasonable, and names encryption as one such measure; it does not mention redirects or certificates in so many words.",
+      "fix": "Change the addresses to https or to relative paths."
+    },
+    {
+      "id": "https.forms", "area": "legal", "title": "Forms are sent over https",
+      "severity": "FAIL", "check": "automatic", "effective": null, "basis": ["tdddg19", "gdpr32"],
+      "meaning": "What visitors type into the form would be sent unencrypted. The law asks for state-of-the-art protection as far as technically possible and economically reasonable, and names encryption as one such measure; it does not mention redirects or certificates in so many words.",
+      "fix": "Change the form action to https."
+    },
+    {
+      "id": "https.hsts", "area": "hygiene", "title": "HSTS header",
+      "severity": "INFO", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "HSTS tells browsers to use https for later visits without trying http first.",
+      "fix": "Optional: send Strict-Transport-Security once https works on all pages."
+    },
+    {
+      "id": "odr.link", "area": "legal", "title": "Reference to the closed EU ODR platform",
+      "severity": "WARN", "check": "automatic", "effective": "2025-07-20", "basis": ["odr_repeal"],
+      "meaning": "The EU platform for online dispute resolution has been shut down: new complaints ended on 2025-03-20 and its legal basis was repealed with effect from 2025-07-20.",
+      "fix": "Remove the link and the sentence around it. Keep a separate statement about consumer arbitration under § 36 VSBG if there is one."
+    },
+    {
+      "id": "vsbg.notice", "area": "legal", "title": "Consumer arbitration statement (VSBG)",
+      "severity": "MANUAL", "check": "manual", "effective": null, "basis": ["vsbg36"],
+      "meaning": "Businesses dealing with consumers have to say whether they take part in consumer arbitration; those with ten or fewer people on 31 December of the previous year are exempt from the general statement. A business that has committed to arbitration or is obliged to take part must name the arbitration body regardless of headcount (§ 36 Abs. 1 Nr. 2 VSBG).",
+      "fix": "Ask the owner for the headcount and whether they sell to consumers. Whether the exemption applies is for them and their adviser to decide."
+    },
+    {
+      "id": "shop.detected", "area": "legal", "title": "Shop or booking signals",
+      "severity": "INFO", "check": "heuristic", "effective": null, "basis": ["bgb312d"],
+      "meaning": "Sites where consumers conclude contracts online have further information duties.",
+      "fix": "If the detection is wrong, run again with --type shop or --type business."
+    },
+    {
+      "id": "shop.booking", "area": "legal", "title": "Online booking: is a contract concluded?",
+      "severity": "MANUAL", "check": "manual", "effective": null, "basis": ["bgb312d", "bgb312j"],
+      "meaning": "Booking or reservation wording was found, but the tool cannot tell whether a consumer contract is concluded online.",
+      "fix": "Ask the owner. If consumers conclude a contract on the site, run again with --type shop."
+    },
+    {
+      "id": "shop.withdrawal_info", "area": "legal", "title": "Widerrufsbelehrung",
+      "severity": "WARN", "check": "heuristic", "effective": null, "basis": ["bgb312d", "egbgb246a"],
+      "meaning": "Consumers have to be informed about the right of withdrawal where one exists.",
+      "fix": "Link the Widerrufsbelehrung in the footer. Have the text prepared by a lawyer, chamber or established generator."
+    },
+    {
+      "id": "shop.terms", "area": "legal", "title": "AGB or contract information",
+      "severity": "WARN", "check": "heuristic", "effective": null, "basis": ["bgb312d", "egbgb246a"],
+      "meaning": "The distance-selling information has to be given somewhere; shops usually do it in the AGB, although AGB themselves are not named as a duty.",
+      "fix": "Ask the owner where this information is given and link it in the footer."
+    },
+    {
+      "id": "shop.shipping", "area": "legal", "title": "Delivery and shipping cost information",
+      "severity": "WARN", "check": "heuristic", "effective": null, "basis": ["pangv6", "bgb312j"],
+      "meaning": "Shops have to state additional delivery costs and any delivery restrictions.",
+      "fix": "Add a page with shipping costs and delivery areas and link it in the footer and next to prices."
+    },
+    {
+      "id": "shop.payment", "area": "legal", "title": "Accepted means of payment",
+      "severity": "WARN", "check": "heuristic", "effective": null, "basis": ["bgb312j"], "pinpoint": "§ 312j Abs. 1 BGB",
+      "meaning": "The accepted means of payment have to be clear at the latest when the order process begins.",
+      "fix": "List the means of payment on a linked page or in the basket."
+    },
+    {
+      "id": "shop.withdrawal_function", "area": "legal", "title": "Electronic withdrawal function (Widerrufsbutton)",
+      "severity": "WARN", "check": "heuristic", "effective": "2026-06-19", "basis": ["bgb356a", "bgb356a_date"],
+      "meaning": "A function labelled \"Vertrag widerrufen\" or similar is needed on the site for distance contracts that consumers conclude through an online interface and that carry a right of withdrawal.",
+      "fix": "Add a prominent \"Vertrag widerrufen\" link, available throughout the withdrawal period, leading to a form (name, contract, contact for confirmation), a \"Widerruf bestätigen\" button and an immediate confirmation of receipt on a durable medium (for example e-mail) with the content, date and time. Ask a lawyer whether a right of withdrawal exists for what is sold."
+    },
+    {
+      "id": "shop.order_button", "area": "legal", "title": "Wording of the order button",
+      "severity": "MANUAL", "check": "manual", "effective": null, "basis": ["bgb312j"], "pinpoint": "§ 312j Abs. 2 to 4 BGB",
+      "meaning": "The button has to say \"zahlungspflichtig bestellen\" or be equally clear; otherwise no contract comes into being. The key details have to be shown directly before ordering.",
+      "fix": "Walk through a real order up to the last step and read the button and the summary shown with it."
+    },
+    {
+      "id": "shop.prices", "area": "legal", "title": "Price display",
+      "severity": "MANUAL", "check": "manual", "effective": null, "basis": ["pangv"],
+      "meaning": "Total price including VAT, unit price where goods are sold by weight, volume, length or area, shipping costs, and the lowest price of the last 30 days for reductions need a look at real product pages.",
+      "fix": "Check product pages, basket and any sale price by hand."
+    },
+    {
+      "id": "shop.cancellation", "area": "legal", "title": "Cancellation button for subscriptions",
+      "severity": "MANUAL", "check": "manual", "effective": null, "basis": ["bgb312k"],
+      "meaning": "Subscription wording was found. If consumers can conclude paid ongoing contracts online, the site needs a \"Verträge hier kündigen\" button.",
+      "fix": "Ask the owner. This button is separate from the withdrawal function; a site may need both."
+    },
+    {
+      "id": "a11y.bfsg_scope", "area": "accessibility", "title": "Does the BFSG apply to you?",
+      "severity": "MANUAL", "check": "manual", "effective": "2025-06-28", "basis": ["bfsg1", "bfsg2", "bfsg3"],
+      "meaning": "The BFSG covers, among others, e-commerce services: digital services offered on websites or apps with a view to concluding a consumer contract. Micro-enterprises that offer or provide services are exempt: fewer than ten people, and either at most EUR 2 million annual turnover or at most EUR 2 million balance sheet total.",
+      "fix": "Collect headcount, turnover and what consumers can do on the site. Whether the law or the exemption applies is for the owner and a lawyer to decide."
+    },
+    {
+      "id": "a11y.statement", "area": "accessibility", "title": "Accessibility information",
+      "severity": "WARN", "check": "heuristic", "effective": "2025-06-28", "basis": ["bfsg14", "bfsg_a3"],
+      "meaning": "Service providers covered by the BFSG have to publish how their service meets the accessibility requirements, in the AGB or another clearly noticeable place.",
+      "fix": "If the BFSG applies, publish this information and link it, for example as \"Barrierefreiheit\" in the footer."
+    },
+    {
+      "id": "a11y.lang", "area": "accessibility", "title": "Language of the page",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": ["bfsg3"],
+      "meaning": "Screen readers need the lang attribute to choose the right pronunciation. A legal duty only where the BFSG applies; good practice everywhere else.",
+      "fix": "Set <html lang=\"de\"> (or the actual language of the page)."
+    },
+    {
+      "id": "a11y.images_alt", "area": "accessibility", "title": "Alternative text for images",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": ["bfsg3"],
+      "meaning": "People who cannot see the image get no information about it. A legal duty only where the BFSG applies; good practice everywhere else.",
+      "fix": "Add alt text that says what the image shows. Use alt=\"\" for pure decoration."
+    },
+    {
+      "id": "a11y.form_labels", "area": "accessibility", "title": "Labels for form fields",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": ["bfsg3"],
+      "meaning": "Without a label, a screen reader cannot say what belongs in the field; a placeholder is not a label. A legal duty only where the BFSG applies; good practice everywhere else.",
+      "fix": "Add a <label for=\"...\"> or an aria-label to each field."
+    },
+    {
+      "id": "a11y.empty_links", "area": "accessibility", "title": "Links with text",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": ["bfsg3"],
+      "meaning": "A link without text, for example an icon alone, says nothing to a screen reader. A legal duty only where the BFSG applies; good practice everywhere else.",
+      "fix": "Add text, an aria-label, or alt text on the image inside the link."
+    },
+    {
+      "id": "hygiene.title", "area": "hygiene", "title": "Page titles",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "The title is shown in the browser tab and in search results.",
+      "fix": "Give every page its own title with the page topic and business name."
+    },
+    {
+      "id": "hygiene.noindex", "area": "hygiene", "title": "noindex left on",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "Search engines are told not to list the page. That is right on a staging site and wrong after launch.",
+      "fix": "Remove the noindex setting when the site goes live."
+    },
+    {
+      "id": "hygiene.robots_txt", "area": "hygiene", "title": "robots.txt blocks everything",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "Search engines are asked not to visit any page.",
+      "fix": "Remove \"Disallow: /\" for all user agents when the site goes live."
+    },
+    {
+      "id": "hygiene.broken_links", "area": "hygiene", "title": "Broken internal links",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "Visitors end up on an error page or see missing files.",
+      "fix": "Correct the address or remove the link."
+    },
+    {
+      "id": "hygiene.favicon", "area": "hygiene", "title": "Favicon",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "Browsers show an empty symbol in the tab.",
+      "fix": "Add a favicon and link it with <link rel=\"icon\">."
+    },
+    {
+      "id": "hygiene.sample_text", "area": "hygiene", "title": "Sample text on normal pages",
+      "severity": "WARN", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "Filler text was left on the page.",
+      "fix": "Replace it with real content or remove it."
+    },
+    {
+      "id": "scan.method", "area": "scan", "title": "How this check looked at the site",
+      "severity": "INFO", "check": "automatic", "effective": null, "basis": [],
+      "meaning": "The result only covers the pages and the method named here.",
+      "fix": "Use --browser to record what the page really requests and which cookies it sets before any click."
+    },
+    {
+      "id": "scan.js_rendered", "area": "scan", "title": "Page content is created by JavaScript",
+      "severity": "WARN", "check": "heuristic", "effective": null, "basis": [],
+      "meaning": "The HTML sent by the server is almost empty, so the static check cannot see links and text that a browser would show.",
+      "fix": "Run again with --browser, or check the pre-rendered output."
+    }
+  ]
+}

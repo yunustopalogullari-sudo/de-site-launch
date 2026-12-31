@@ -1,0 +1,30 @@
+name: Rule correction
+description: A legal rule, source or date is wrong or outdated
+title: "Rule: "
+body:
+  - type: markdown
+    attributes:
+      value: This project cannot answer questions about individual cases. Please ask a lawyer or your chamber for that.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: Shown in brackets in the report, and listed in rules.json. For the manual checklist, name the section.
+      placeholder: odr.link
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: What the rule says now, and what it should say.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: Link to the statute portal, official gazette, EUR-Lex or court database.
+      placeholder: https://www.gesetze-im-internet.de/...
+    validations:
+      required: true

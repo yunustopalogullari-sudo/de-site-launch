@@ -1,4 +1,4 @@
-# Sırlar
+# Secrets
 .env
 .env.*
 !.env.example
@@ -13,7 +13,7 @@ credentials*.json
 .ftp*
 .ssh/
 
-# Medya SSD'de durur
+# Media files
 medya
 medya/
 *.mp4
@@ -29,7 +29,7 @@ medya/
 *.dmg
 *.iso
 
-# Üretilen dosyalar
+# Generated files
 node_modules/
 .next/
 dist/

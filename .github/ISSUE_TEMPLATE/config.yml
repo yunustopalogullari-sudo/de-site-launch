@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/yunustopalogullari-sudo/de-site-launch/security
+    about: Please report it privately through "Report a vulnerability".

@@ -1,0 +1,18 @@
+{
+  "name": "de-site-launch",
+  "owner": {
+    "name": "Yunus Emre Topaloğulları",
+    "url": "https://github.com/yunustopalogullari-sudo"
+  },
+  "metadata": {
+    "description": "Technical pre-launch check for websites of businesses in Germany",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "de-site-launch",
+      "description": "Checks a built site or staging address before launch: Impressum, Datenschutzerklärung, Google Fonts, trackers and embeds before consent, HTTPS, closed EU ODR link, withdrawal function, accessibility signals. Not legal advice.",
+      "source": "./"
+    }
+  ]
+}

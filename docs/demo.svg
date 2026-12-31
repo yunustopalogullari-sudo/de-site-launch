@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="738" viewBox="0 0 900 738" role="img" aria-labelledby="title desc">
+  <title id="title">de-site-launch: terminal output</title>
+  <desc id="desc">Shortened output of the check on the sample site tests/fixtures/bad-business. Cuts are marked with [...].</desc>
+  <rect x="0.5" y="0.5" width="899" height="737" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="26" cy="24" r="6" fill="#ff5f56"/>
+  <circle cx="46" cy="24" r="6" fill="#ffbd2e"/>
+  <circle cx="66" cy="24" r="6" fill="#27c93f"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="15" fill="#c9d1d9">
+    <text x="32" y="74" xml:space="preserve" fill="#ffffff">$ python3 skills/de-site-launch/scripts/site_check.py check tests/fixtures/bad-business</text>
+    <text x="32" y="116" xml:space="preserve">de-site-launch 0.1.0 - tests/fixtures/bad-business</text>
+    <text x="32" y="137" xml:space="preserve">Rules last reviewed: 2026-12-31. Method: static. Pages read: 4.</text>
+    <text x="32" y="179" xml:space="preserve" fill="#ffffff" font-weight="700">== <tspan fill="#ff7b72" font-weight="700">FAIL</tspan> - fix before launch (7)</text>
+    <text x="50.06" y="221" xml:space="preserve">[<tspan fill="#ff7b72" font-weight="700">FAIL</tspan>] Impressum link on every page  (impressum.link; legal)</text>
+    <text x="68.12" y="242" xml:space="preserve">Found:   No working Impressum link on 1 page(s).</text>
+    <text x="149.39" y="263" xml:space="preserve">- /kontakt.html: no link labelled Impressum was found</text>
+    <text x="32" y="284" xml:space="preserve" fill="#8b949e">[...]</text>
+    <text x="50.06" y="305" xml:space="preserve">[<tspan fill="#ff7b72" font-weight="700">FAIL</tspan>] Google Fonts from Google servers  (thirdparty.google_fonts; legal)</text>
+    <text x="68.12" y="326" xml:space="preserve">Found:   Google Fonts is loaded directly by the page.</text>
+    <text x="149.39" y="347" xml:space="preserve">- /: &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</text>
+    <text x="32" y="368" xml:space="preserve" fill="#8b949e">[...]</text>
+    <text x="68.12" y="389" xml:space="preserve">Basis:   Art. 6 Abs. 1 DSGVO - https://eur-lex.europa.eu/eli/reg/2016/679/oj</text>
+    <text x="32" y="410" xml:space="preserve" fill="#8b949e">[...]</text>
+    <text x="50.06" y="431" xml:space="preserve">[<tspan fill="#ff7b72" font-weight="700">FAIL</tspan>] Analytics and advertising trackers before consent  (thirdparty.trackers; legal)</text>
+    <text x="68.12" y="452" xml:space="preserve">Found:   Google Analytics is loaded directly by the page.</text>
+    <text x="32" y="473" xml:space="preserve" fill="#8b949e">[...]</text>
+    <text x="32" y="494" xml:space="preserve" fill="#ffffff" font-weight="700">== <tspan fill="#e3b341" font-weight="700">WARN</tspan> - look at these (13)</text>
+    <text x="50.06" y="536" xml:space="preserve">[<tspan fill="#e3b341" font-weight="700">WARN</tspan>] Reference to the closed EU ODR platform  (odr.link; legal)</text>
+    <text x="68.12" y="557" xml:space="preserve">Found:   A reference to the EU ODR platform was found.</text>
+    <text x="149.39" y="578" xml:space="preserve">- /impressum.html: &lt;a href="https://ec.europa.eu/consumers/odr"&gt;</text>
+    <text x="32" y="599" xml:space="preserve" fill="#8b949e">[...]</text>
+    <text x="32" y="620" xml:space="preserve" fill="#ffffff" font-weight="700">== <tspan fill="#56d364" font-weight="700">PASS</tspan> (4)</text>
+    <text x="50.06" y="641" xml:space="preserve">Impressum is readable text: The Impressum page contains readable text.</text>
+    <text x="32" y="662" xml:space="preserve" fill="#8b949e">[...]</text>
+    <text x="32" y="683" xml:space="preserve">Summary: 7 <tspan fill="#ff7b72" font-weight="700">FAIL</tspan>, 13 <tspan fill="#e3b341" font-weight="700">WARN</tspan>, 5 <tspan fill="#79c0ff" font-weight="700">MANUAL</tspan>, 4 <tspan fill="#9aa4af" font-weight="700">INFO</tspan>, 4 <tspan fill="#56d364" font-weight="700">PASS</tspan>.</text>
+    <text x="32" y="704" xml:space="preserve">Technical pre-check only. Not legal advice. Nur technische Vorprüfung. Keine Rechtsberatung.</text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "de-site-launch",
+  "version": "0.1.0",
+  "description": "Technical pre-launch check for websites of businesses in Germany: Impressum, Datenschutzerklärung, Google Fonts, trackers and embeds before consent, HTTPS, closed EU ODR link, shop withdrawal function, accessibility signals. Not legal advice.",
+  "author": {
+    "name": "Yunus Emre Topaloğulları",
+    "url": "https://github.com/yunustopalogullari-sudo"
+  },
+  "homepage": "https://github.com/yunustopalogullari-sudo/de-site-launch",
+  "repository": "https://github.com/yunustopalogullari-sudo/de-site-launch",
+  "license": "MIT",
+  "keywords": ["germany", "impressum", "datenschutz", "dsgvo", "gdpr", "google-fonts", "cookie-banner", "tdddg", "ddg", "bfsg", "accessibility", "widerrufsbutton", "launch-checklist", "website", "agent-skill"]
+}
